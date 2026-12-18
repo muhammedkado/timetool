@@ -36,8 +36,8 @@ export function AdSlot({ slot, className = "" }: AdSlotProps) {
 
   const containerClass =
     slot === "sidebar"
-      ? "ad-container hidden xl:flex items-center justify-center w-[300px] min-h-[600px]"
-      : "ad-container flex items-center justify-center w-full min-h-[90px]";
+      ? "ad-container hidden xl:flex items-center justify-center w-[300px]"
+      : "ad-container flex items-center justify-center w-full";
 
   return (
     <div

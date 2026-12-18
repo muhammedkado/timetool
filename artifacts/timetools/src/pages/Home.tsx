@@ -6,6 +6,9 @@ import { Layout } from "@/components/Layout";
 import { AdSlot } from "@/components/AdSlot";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
+import { useTzNames } from "@/hooks/useTzNames";
+import { formatDate, formatTime } from "@/lib/locale";
+import { useHourCycle } from "@/hooks/useHourCycle";
 
 const WORLD_CITIES = [
   { city: "New York",   timezone: "America/New_York" },
@@ -17,6 +20,9 @@ const WORLD_CITIES = [
 ];
 
 function WorldClock() {
+  const { lang } = useLang();
+  const { cityName } = useTzNames();
+  const [hourCycle] = useHourCycle();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -26,12 +32,10 @@ function WorldClock() {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
       {WORLD_CITIES.map(({ city, timezone }) => {
-        const timeStr = new Intl.DateTimeFormat("en-US", {
-          timeZone: timezone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-        }).format(now);
-        const dateStr = new Intl.DateTimeFormat("en-US", {
+        const timeStr = formatTime(now, lang, hourCycle, { timeZone: timezone, second: "2-digit" });
+        const dateStr = formatDate(now, lang, {
           timeZone: timezone, weekday: "short", month: "short", day: "numeric",
-        }).format(now);
+        });
         const offset = (() => {
           const parts = new Intl.DateTimeFormat("en-US", {
             timeZone: timezone, timeZoneName: "shortOffset",
@@ -41,10 +45,10 @@ function WorldClock() {
         return (
           <div key={city} data-testid={`world-clock-${city.toLowerCase().replace(/\s/g, "-")}`}
             className="bg-card border border-card-border rounded-xl p-4 text-center">
-            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">{city}</p>
+            <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">{cityName(timezone)}</p>
             <p className="text-2xl font-mono font-bold text-primary tabular-nums leading-none">{timeStr}</p>
             <p className="text-xs text-muted-foreground mt-1.5">{dateStr}</p>
-            <p className="text-xs font-mono text-muted-foreground/70 mt-0.5">{offset}</p>
+            <p className="text-xs font-mono text-[#475569] dark:text-[#94a3b8] mt-0.5">{offset}</p>
           </div>
         );
       })}
@@ -114,11 +118,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ad Banner between hero and tools */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <AdSlot slot="top" />
-      </div>
-
       {/* All Tools */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="text-center mb-10">
@@ -147,6 +146,11 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Ad Banner after the tools, so the clocks and tools come first */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <AdSlot slot="top" />
+      </div>
 
       {/* Stats */}
       <section className="bg-muted/30 border-t border-border">

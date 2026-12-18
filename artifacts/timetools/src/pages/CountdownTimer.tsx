@@ -5,8 +5,12 @@ import { PageLayout, FaqSection } from "@/components/Layout";
 import { AdSlot } from "@/components/AdSlot";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
+import { intlLocale, formatTime } from "@/lib/locale";
+import { useHourCycle } from "@/hooks/useHourCycle";
+import { isValidDateString, isValidTimeString } from "@/lib/timezones";
 
-function pad(n: number) { return String(Math.max(0, n)).padStart(2, "0"); }
+// "--" while the target date/time is incomplete (NaN), instead of "NaN".
+function pad(n: number) { return Number.isFinite(n) ? String(Math.max(0, n)).padStart(2, "0") : "--"; }
 
 function getPresets() {
   const now = new Date();
@@ -33,7 +37,8 @@ function parseFromUrl(): { date: string; time: string; name: string } | null {
     const d = params.get("d");
     const t = params.get("t");
     const n = params.get("n");
-    if (d) return { date: d, time: t ?? "00:00", name: n ?? "" };
+    // Share links can carry anything; ignore a malformed date/time.
+    if (d && isValidDateString(d)) return { date: d, time: t && isValidTimeString(t) ? t : "00:00", name: n ?? "" };
   } catch {}
   return null;
 }
@@ -48,6 +53,7 @@ function getYearProgress() {
 export default function CountdownTimer() {
   const { t } = useTranslation();
   const { lang } = useLang();
+  const [hourCycle] = useHourCycle();
 
   useSeo({
     title: `${t("countdown.page_title")} | TimeZone.tools`,
@@ -166,9 +172,13 @@ export default function CountdownTimer() {
               ))}
             </div>
             <p className="text-center text-xs text-muted-foreground mt-4">
-              {target.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
-              {" "}{t("countdown.at")}{" "}
-              {target.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
+              {Number.isNaN(target.getTime()) ? "\u2014" : (
+                <>
+                  {target.toLocaleDateString(intlLocale(lang), { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+                  {" "}{t("countdown.at")}{" "}
+                  {formatTime(target, lang, hourCycle)}
+                </>
+              )}
             </p>
           </div>
         )}

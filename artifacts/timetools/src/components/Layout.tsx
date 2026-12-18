@@ -163,7 +163,7 @@ export function Layout({ children, showSidebar = false }: LayoutProps) {
       <div className="flex-1 flex">
         <div className="flex-1 min-w-0">{children}</div>
         {showSidebar && (
-          <aside className="hidden xl:block flex-shrink-0 px-4 py-8 border-s border-border">
+          <aside className="ad-sidebar hidden xl:block flex-shrink-0 px-4 py-8 border-s border-border">
             <AdSlot slot="sidebar" />
           </aside>
         )}
