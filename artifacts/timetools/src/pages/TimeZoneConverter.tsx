@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useId } from "react";
 import { Plus, Trash2, ArrowLeftRight, Clock, Share2, Check } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { PageLayout, FaqSection } from "@/components/Layout";
@@ -59,6 +59,11 @@ export default function TimeZoneConverter() {
   const [source, setSource] = useState(() => shared?.src ?? getUserTimezone());
   const [targets, setTargets] = useState<string[]>(shared?.targets ?? ["Europe/London", "Asia/Tokyo", "Australia/Sydney"]);
   const [copied, setCopied] = useState(false);
+  const fieldId = useId();
+  const dateId = `${fieldId}-date`;
+  const timeId = `${fieldId}-time`;
+  const tzId = `${fieldId}-tz`;
+  const tzLabelId = `${fieldId}-tz-label`;
 
   const utcMoment = parseInTimezone(date, time, source);
 
@@ -95,18 +100,18 @@ export default function TimeZoneConverter() {
           </h2>
           <div className="grid sm:grid-cols-3 gap-3">
             <div>
-              <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.date")}</label>
-              <input type="date" value={date} onChange={(e) => setDate(e.target.value)} data-testid="input-source-date"
+              <label htmlFor={dateId} className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.date")}</label>
+              <input id={dateId} type="date" value={date} onChange={(e) => setDate(e.target.value)} data-testid="input-source-date"
                 className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.time")}</label>
-              <input type="time" value={time} onChange={(e) => setTime(e.target.value)} data-testid="input-source-time"
+              <label htmlFor={timeId} className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.time")}</label>
+              <input id={timeId} type="time" value={time} onChange={(e) => setTime(e.target.value)} data-testid="input-source-time"
                 className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.timezone")}</label>
-              <TimezoneSelect value={source} onChange={setSource} placeholder={t("tz.placeholder_source")} data-testid="select-source-timezone" />
+              <label id={tzLabelId} htmlFor={tzId} className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.timezone")}</label>
+              <TimezoneSelect id={tzId} aria-labelledby={tzLabelId} value={source} onChange={setSource} placeholder={t("tz.placeholder_source")} data-testid="select-source-timezone" />
             </div>
           </div>
           <div className="mt-4 p-3 bg-primary/5 border border-primary/20 rounded-lg">
@@ -124,13 +129,13 @@ export default function TimeZoneConverter() {
               <div key={i} className="bg-card border border-card-border rounded-xl p-4" data-testid={`target-timezone-${i}`}>
                 <div className="flex items-center gap-3 mb-3">
                   <div className="flex-1">
-                    <TimezoneSelect value={tz} onChange={(v) => updateTarget(i, v)} placeholder={t("tz.placeholder_target")} data-testid={`select-target-${i}`} />
+                    <TimezoneSelect value={tz} onChange={(v) => updateTarget(i, v)} placeholder={t("tz.placeholder_target")} aria-label={t("tz.placeholder_target")} data-testid={`select-target-${i}`} />
                   </div>
-                  <button onClick={() => swap(tz)} title={t("tz.use_as_source")} data-testid={`button-swap-${i}`}
+                  <button type="button" onClick={() => swap(tz)} title={t("tz.use_as_source")} aria-label={t("tz.use_as_source")} data-testid={`button-swap-${i}`}
                     className="p-2 rounded-md border border-border text-muted-foreground hover:text-primary hover:border-primary transition-colors flex-shrink-0">
                     <ArrowLeftRight size={15} />
                   </button>
-                  <button onClick={() => removeTarget(i)} title={t("tz.remove")} data-testid={`button-remove-${i}`}
+                  <button type="button" onClick={() => removeTarget(i)} title={t("tz.remove")} aria-label={t("tz.remove")} data-testid={`button-remove-${i}`}
                     className="p-2 rounded-md border border-border text-muted-foreground hover:text-destructive hover:border-destructive transition-colors flex-shrink-0">
                     <Trash2 size={15} />
                   </button>

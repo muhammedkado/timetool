@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useId } from "react";
 import { Check, ChevronDown, Search, X, Clock } from "lucide-react";
 import { TIMEZONES, getUtcOffset } from "@/lib/timezones";
 import { useRecentTimezones } from "@/hooks/useRecentTimezones";
@@ -10,6 +10,12 @@ interface TimezoneSelectProps {
   onChange: (value: string) => void;
   placeholder?: string;
   showOffset?: boolean;
+  /** id for the trigger button, so a <label htmlFor> can point at it. */
+  id?: string;
+  /** id of the visible label; the button is named "<label> <current value>". */
+  "aria-labelledby"?: string;
+  /** Accessible name when there is no visible label. */
+  "aria-label"?: string;
   "data-testid"?: string;
 }
 
@@ -18,8 +24,14 @@ export function TimezoneSelect({
   onChange,
   placeholder = "Select timezone...",
   showOffset = true,
+  id,
+  "aria-labelledby": labelledBy,
+  "aria-label": ariaLabel,
   "data-testid": testId,
 }: TimezoneSelectProps) {
+  const autoId = useId();
+  const buttonId = id ?? `${autoId}-button`;
+  const listboxId = `${autoId}-listbox`;
   const { t } = useTranslation();
   const { getRecent, addRecent } = useRecentTimezones();
   const { cityName, countryName } = useTzNames();
@@ -98,10 +110,14 @@ export function TimezoneSelect({
     <div ref={containerRef} className="relative" data-testid={testId}>
       <button
         type="button"
+        id={buttonId}
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-input bg-background text-sm hover:bg-muted transition-colors text-start min-h-[44px]"
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-controls={open ? listboxId : undefined}
+        aria-labelledby={labelledBy ? `${labelledBy} ${buttonId}` : undefined}
+        aria-label={labelledBy ? undefined : ariaLabel}
       >
         <div className="flex items-center gap-2 min-w-0">
           {selected ? (
@@ -138,6 +154,8 @@ export function TimezoneSelect({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="flex-1 text-sm bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
+                aria-label={t("common.search_timezone")}
+                aria-controls={listboxId}
                 data-testid="input-timezone-search"
                 onClick={(e) => e.stopPropagation()}
               />
@@ -151,7 +169,13 @@ export function TimezoneSelect({
               )}
             </div>
           </div>
-          <div className="overflow-y-auto flex-1" role="listbox">
+          <div
+            id={listboxId}
+            className="overflow-y-auto flex-1"
+            role="listbox"
+            aria-labelledby={labelledBy}
+            aria-label={labelledBy ? undefined : ariaLabel ?? placeholder}
+          >
             {filtered.length === 0 ? (
               <p className="text-sm text-muted-foreground p-4 text-center">{t("common.no_results")}</p>
             ) : (
