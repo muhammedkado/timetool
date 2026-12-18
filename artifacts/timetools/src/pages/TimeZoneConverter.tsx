@@ -5,8 +5,10 @@ import { PageLayout, FaqSection } from "@/components/Layout";
 import { AdSlot } from "@/components/AdSlot";
 import { TimezoneSelect } from "@/components/TimezoneSelect";
 import { parseInTimezone, getUserTimezone, getUtcOffset } from "@/lib/timezones";
-import { formatDate } from "@/lib/locale";
+import { formatDate, formatTime } from "@/lib/locale";
 import { useTzNames } from "@/hooks/useTzNames";
+import { useHourCycle } from "@/hooks/useHourCycle";
+import { TimeInput, HourCycleToggle } from "@/components/TimeInput";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
 
@@ -36,6 +38,7 @@ export default function TimeZoneConverter() {
   const { t } = useTranslation();
   const { lang } = useLang();
   const { cityName, countryName } = useTzNames();
+  const [hourCycle, setHourCycle] = useHourCycle();
 
   const shared = parseShareParams();
 
@@ -62,6 +65,7 @@ export default function TimeZoneConverter() {
   const fieldId = useId();
   const dateId = `${fieldId}-date`;
   const timeId = `${fieldId}-time`;
+  const timeLabelId = `${fieldId}-time-label`;
   const tzId = `${fieldId}-tz`;
   const tzLabelId = `${fieldId}-tz-label`;
 
@@ -73,7 +77,8 @@ export default function TimeZoneConverter() {
   const swap = (targetTz: string) => setSource(targetTz);
 
   const formatResult = (tz: string) => {
-    const timeStr = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(utcMoment);
+    // Same hour cycle as the time input, and no seconds since the input has none.
+    const timeStr = formatTime(utcMoment, lang, hourCycle, { timeZone: tz });
     const dateStr = formatDate(utcMoment, lang, { timeZone: tz, dateStyle: "full" });
     const offset = getUtcOffset(tz, utcMoment);
     return { timeStr, dateStr, offset };
@@ -94,10 +99,13 @@ export default function TimeZoneConverter() {
     <PageLayout title={t("tz.page_title")} description={t("tz.page_description")}>
       <div className="space-y-6">
         <div className="bg-card border border-card-border rounded-xl p-5">
-          <h2 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Clock size={15} className="text-primary" />
-            {t("tz.source_time")}
-          </h2>
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
+              <Clock size={15} className="text-primary" />
+              {t("tz.source_time")}
+            </h2>
+            <HourCycleToggle value={hourCycle} onChange={setHourCycle} />
+          </div>
           <div className="grid sm:grid-cols-3 gap-3">
             <div>
               <label htmlFor={dateId} className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.date")}</label>
@@ -105,9 +113,8 @@ export default function TimeZoneConverter() {
                 className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary/30" />
             </div>
             <div>
-              <label htmlFor={timeId} className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.time")}</label>
-              <input id={timeId} type="time" value={time} onChange={(e) => setTime(e.target.value)} data-testid="input-source-time"
-                className="w-full px-3 py-2.5 rounded-lg border border-input bg-background text-sm text-foreground min-h-[44px] focus:outline-none focus:ring-2 focus:ring-primary/30" />
+              <label id={timeLabelId} htmlFor={timeId} className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.time")}</label>
+              <TimeInput id={timeId} labelledBy={timeLabelId} value={time} onChange={setTime} hourCycle={hourCycle} data-testid="input-source-time" />
             </div>
             <div>
               <label id={tzLabelId} htmlFor={tzId} className="block text-xs font-medium text-muted-foreground mb-1.5">{t("tz.timezone")}</label>

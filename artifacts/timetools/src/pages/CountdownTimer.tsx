@@ -5,7 +5,8 @@ import { PageLayout, FaqSection } from "@/components/Layout";
 import { AdSlot } from "@/components/AdSlot";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
-import { intlLocale } from "@/lib/locale";
+import { intlLocale, formatTime } from "@/lib/locale";
+import { useHourCycle } from "@/hooks/useHourCycle";
 
 function pad(n: number) { return String(Math.max(0, n)).padStart(2, "0"); }
 
@@ -49,6 +50,7 @@ function getYearProgress() {
 export default function CountdownTimer() {
   const { t } = useTranslation();
   const { lang } = useLang();
+  const [hourCycle] = useHourCycle();
 
   useSeo({
     title: `${t("countdown.page_title")} | TimeZone.tools`,
@@ -169,7 +171,7 @@ export default function CountdownTimer() {
             <p className="text-center text-xs text-muted-foreground mt-4">
               {target.toLocaleDateString(intlLocale(lang), { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
               {" "}{t("countdown.at")}{" "}
-              {target.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
+              {formatTime(target, lang, hourCycle)}
             </p>
           </div>
         )}

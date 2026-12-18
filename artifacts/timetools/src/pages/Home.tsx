@@ -7,7 +7,8 @@ import { AdSlot } from "@/components/AdSlot";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
 import { useTzNames } from "@/hooks/useTzNames";
-import { formatDate } from "@/lib/locale";
+import { formatDate, formatTime } from "@/lib/locale";
+import { useHourCycle } from "@/hooks/useHourCycle";
 
 const WORLD_CITIES = [
   { city: "New York",   timezone: "America/New_York" },
@@ -21,6 +22,7 @@ const WORLD_CITIES = [
 function WorldClock() {
   const { lang } = useLang();
   const { cityName } = useTzNames();
+  const [hourCycle] = useHourCycle();
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -30,9 +32,7 @@ function WorldClock() {
   return (
     <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
       {WORLD_CITIES.map(({ city, timezone }) => {
-        const timeStr = new Intl.DateTimeFormat("en-US", {
-          timeZone: timezone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-        }).format(now);
+        const timeStr = formatTime(now, lang, hourCycle, { timeZone: timezone, second: "2-digit" });
         const dateStr = formatDate(now, lang, {
           timeZone: timezone, weekday: "short", month: "short", day: "numeric",
         });
