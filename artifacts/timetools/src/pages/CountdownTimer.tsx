@@ -5,6 +5,7 @@ import { PageLayout, FaqSection } from "@/components/Layout";
 import { AdSlot } from "@/components/AdSlot";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
+import { intlLocale } from "@/lib/locale";
 
 function pad(n: number) { return String(Math.max(0, n)).padStart(2, "0"); }
 
@@ -166,7 +167,7 @@ export default function CountdownTimer() {
               ))}
             </div>
             <p className="text-center text-xs text-muted-foreground mt-4">
-              {target.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
+              {target.toLocaleDateString(intlLocale(lang), { weekday: "long", year: "numeric", month: "long", day: "numeric" })}
               {" "}{t("countdown.at")}{" "}
               {target.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
             </p>

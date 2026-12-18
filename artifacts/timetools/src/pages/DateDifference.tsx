@@ -7,6 +7,7 @@ import { countWorkingDays, HolidayCountry } from "@/lib/holidays";
 import { differenceInCalendarDays, differenceInMonths, differenceInYears } from "date-fns";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
+import { intlLocale } from "@/lib/locale";
 
 const LANG_TO_COUNTRY: Record<string, HolidayCountry> = {
   en: "US", tr: "TR", fr: "FR", es: "ES", hi: "IN", zh: "CN", ar: "SA",
@@ -183,9 +184,9 @@ export default function DateDifference() {
             <div className="bg-card border border-card-border rounded-xl p-4">
               <p className="text-sm text-muted-foreground">
                 {t("dateDiff.from")}{" "}
-                <strong className="text-foreground">{result.start.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</strong>
+                <strong className="text-foreground">{result.start.toLocaleDateString(intlLocale(lang), { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</strong>
                 {" "}{t("dateDiff.to")}{" "}
-                <strong className="text-foreground">{result.end.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</strong>
+                <strong className="text-foreground">{result.end.toLocaleDateString(intlLocale(lang), { weekday: "long", year: "numeric", month: "long", day: "numeric" })}</strong>
               </p>
             </div>
           </>

@@ -6,6 +6,7 @@ import { AdSlot } from "@/components/AdSlot";
 import { countWorkingDays, getHolidaysForYear, isWeekend, HolidayCountry } from "@/lib/holidays";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
+import { intlLocale } from "@/lib/locale";
 
 const LANG_TO_COUNTRY: Record<string, HolidayCountry> = {
   en: "US", tr: "TR", fr: "FR", es: "ES", hi: "IN", zh: "CN", ar: "SA",
@@ -193,8 +194,8 @@ export default function WorkingDays() {
                   <span className="text-lg font-medium text-foreground">{t("workDays.working_days")}</span>
                 </div>
                 <p className="text-sm text-muted-foreground mt-1">
-                  {t("workDays.in_period")} ({parseDate(startDate)?.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })} —{" "}
-                  {parseDate(endDate)?.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })})
+                  {t("workDays.in_period")} ({parseDate(startDate)?.toLocaleDateString(intlLocale(lang), { month: "short", day: "numeric", year: "numeric" })} —{" "}
+                  {parseDate(endDate)?.toLocaleDateString(intlLocale(lang), { month: "short", day: "numeric", year: "numeric" })})
                 </p>
                 {excludeHolidays && (
                   <p className="text-xs text-muted-foreground mt-0.5">
@@ -252,7 +253,7 @@ export default function WorkingDays() {
                   {holidaysList.map((h, i) => (
                     <div key={i} className="flex items-center justify-between text-sm py-1 border-b border-border/50 last:border-0">
                       <span className="text-muted-foreground">{h.name}</span>
-                      <span className="text-foreground font-medium">{h.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                      <span className="text-foreground font-medium">{h.date.toLocaleDateString(intlLocale(lang), { month: "short", day: "numeric", year: "numeric" })}</span>
                     </div>
                   ))}
                 </div>

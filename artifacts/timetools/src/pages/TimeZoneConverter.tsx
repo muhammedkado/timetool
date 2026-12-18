@@ -4,7 +4,9 @@ import { useSeo } from "@/hooks/useSeo";
 import { PageLayout, FaqSection } from "@/components/Layout";
 import { AdSlot } from "@/components/AdSlot";
 import { TimezoneSelect } from "@/components/TimezoneSelect";
-import { parseInTimezone, getUserTimezone, getUtcOffset, findTimezone } from "@/lib/timezones";
+import { parseInTimezone, getUserTimezone, getUtcOffset } from "@/lib/timezones";
+import { formatDate } from "@/lib/locale";
+import { useTzNames } from "@/hooks/useTzNames";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
 
@@ -33,6 +35,7 @@ function parseShareParams(): { src: string; targets: string[]; date: string; tim
 export default function TimeZoneConverter() {
   const { t } = useTranslation();
   const { lang } = useLang();
+  const { cityName, countryName } = useTzNames();
 
   const shared = parseShareParams();
 
@@ -66,7 +69,7 @@ export default function TimeZoneConverter() {
 
   const formatResult = (tz: string) => {
     const timeStr = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }).format(utcMoment);
-    const dateStr = new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(utcMoment);
+    const dateStr = formatDate(utcMoment, lang, { timeZone: tz, dateStyle: "full" });
     const offset = getUtcOffset(tz, utcMoment);
     return { timeStr, dateStr, offset };
   };
@@ -80,7 +83,6 @@ export default function TimeZoneConverter() {
     });
   }, [source, targets, date, time]);
 
-  const sourceInfo = findTimezone(source);
   const sourceResult = formatResult(source);
 
   return (
@@ -108,7 +110,7 @@ export default function TimeZoneConverter() {
             </div>
           </div>
           <div className="mt-4 p-3 bg-primary/5 border border-primary/20 rounded-lg">
-            <p className="text-xs text-muted-foreground mb-0.5">{sourceInfo?.city ?? source} ({sourceInfo?.country})</p>
+            <p className="text-xs text-muted-foreground mb-0.5">{cityName(source)}{countryName(source) && ` (${countryName(source)})`}</p>
             <p className="text-2xl font-mono font-bold text-primary tabular-nums">{sourceResult.timeStr}</p>
             <p className="text-sm text-muted-foreground mt-0.5">{sourceResult.dateStr}</p>
             <p className="text-xs font-mono text-muted-foreground/70 mt-0.5">{sourceResult.offset}</p>
@@ -117,7 +119,6 @@ export default function TimeZoneConverter() {
 
         <div className="space-y-3">
           {targets.map((tz, i) => {
-            const info = findTimezone(tz);
             const result = formatResult(tz);
             return (
               <div key={i} className="bg-card border border-card-border rounded-xl p-4" data-testid={`target-timezone-${i}`}>
@@ -134,7 +135,7 @@ export default function TimeZoneConverter() {
                     <Trash2 size={15} />
                   </button>
                 </div>
-                <div className="flex items-baseline gap-3">
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="text-2xl font-mono font-bold text-foreground tabular-nums">{result.timeStr}</span>
                   <span className="text-sm text-muted-foreground">{result.dateStr}</span>
                   <span className="text-xs font-mono text-muted-foreground/70 ms-auto">{result.offset}</span>

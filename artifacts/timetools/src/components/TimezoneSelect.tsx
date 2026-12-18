@@ -3,6 +3,7 @@ import { Check, ChevronDown, Search, X, Clock } from "lucide-react";
 import { TIMEZONES, getUtcOffset } from "@/lib/timezones";
 import { useRecentTimezones } from "@/hooks/useRecentTimezones";
 import { useTranslation } from "react-i18next";
+import { useTzNames } from "@/hooks/useTzNames";
 
 interface TimezoneSelectProps {
   value: string;
@@ -21,6 +22,7 @@ export function TimezoneSelect({
 }: TimezoneSelectProps) {
   const { t } = useTranslation();
   const { getRecent, addRecent } = useRecentTimezones();
+  const { cityName, countryName } = useTzNames();
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState("");
   const containerRef = useRef<HTMLDivElement>(null);
@@ -33,14 +35,14 @@ export function TimezoneSelect({
     .map((v) => TIMEZONES.find((tz) => tz.value === v))
     .filter(Boolean) as typeof TIMEZONES;
 
+  // Match both the localized names and the English data, so "London" still finds Londres.
+  const query = search.trim().toLocaleLowerCase();
   const filtered =
-    search.trim().length > 0
-      ? TIMEZONES.filter(
-          (tz) =>
-            tz.city.toLowerCase().includes(search.toLowerCase()) ||
-            tz.country.toLowerCase().includes(search.toLowerCase()) ||
-            tz.label.toLowerCase().includes(search.toLowerCase()) ||
-            tz.value.toLowerCase().includes(search.toLowerCase())
+    query.length > 0
+      ? TIMEZONES.filter((tz) =>
+          [cityName(tz), countryName(tz), tz.city, tz.country, tz.label, tz.value].some((s) =>
+            s.toLocaleLowerCase().includes(query)
+          )
         )
       : TIMEZONES;
 
@@ -77,11 +79,11 @@ export function TimezoneSelect({
       role="option"
       aria-selected={value === tz.value}
       onClick={() => handleSelect(tz.value)}
-      className="w-full flex items-center justify-between px-3 py-2 text-sm hover:bg-muted transition-colors text-left gap-2"
+      className="w-full flex items-center justify-between px-3 py-2 text-sm hover:bg-muted transition-colors text-start gap-2"
     >
       <div className="min-w-0">
-        <span className="font-medium text-foreground">{tz.city}</span>
-        <span className="text-muted-foreground ml-1.5 text-xs">{tz.country}</span>
+        <span className="font-medium text-foreground">{cityName(tz)}</span>
+        <span className="text-muted-foreground ms-1.5 text-xs">{countryName(tz)}</span>
       </div>
       <div className="flex items-center gap-1.5 flex-shrink-0">
         <span className="text-xs font-mono text-muted-foreground">
@@ -97,16 +99,16 @@ export function TimezoneSelect({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-input bg-background text-sm hover:bg-muted transition-colors text-left min-h-[44px]"
+        className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg border border-input bg-background text-sm hover:bg-muted transition-colors text-start min-h-[44px]"
         aria-haspopup="listbox"
         aria-expanded={open}
       >
         <div className="flex items-center gap-2 min-w-0">
           {selected ? (
             <>
-              <span className="font-medium text-foreground truncate">{selected.city}</span>
+              <span className="font-medium text-foreground truncate">{cityName(selected)}</span>
               <span className="text-muted-foreground text-xs truncate hidden sm:inline">
-                {selected.country}
+                {countryName(selected)}
               </span>
               {showOffset && (
                 <span className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground flex-shrink-0">
@@ -132,7 +134,7 @@ export function TimezoneSelect({
               <input
                 ref={inputRef}
                 type="text"
-                placeholder="Search city or country..."
+                placeholder={t("common.search_timezone")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="flex-1 text-sm bg-transparent outline-none text-foreground placeholder:text-muted-foreground"
@@ -151,7 +153,7 @@ export function TimezoneSelect({
           </div>
           <div className="overflow-y-auto flex-1" role="listbox">
             {filtered.length === 0 ? (
-              <p className="text-sm text-muted-foreground p-4 text-center">No results found</p>
+              <p className="text-sm text-muted-foreground p-4 text-center">{t("common.no_results")}</p>
             ) : (
               <>
                 {search.trim().length === 0 && recentTimezones.length > 0 && (
