@@ -32,6 +32,9 @@ export function TimezoneSelect({
   const autoId = useId();
   const buttonId = id ?? `${autoId}-button`;
   const listboxId = `${autoId}-listbox`;
+  // Without a visible label, name the button "<aria-label> <current value>" via a hidden span.
+  const hiddenLabelId = `${autoId}-label`;
+  const nameIds = labelledBy ?? (ariaLabel ? hiddenLabelId : undefined);
   const { t } = useTranslation();
   const { getRecent, addRecent } = useRecentTimezones();
   const { cityName, countryName } = useTzNames();
@@ -108,6 +111,11 @@ export function TimezoneSelect({
 
   return (
     <div ref={containerRef} className="relative" data-testid={testId}>
+      {!labelledBy && ariaLabel && (
+        <span id={hiddenLabelId} className="sr-only">
+          {ariaLabel}
+        </span>
+      )}
       <button
         type="button"
         id={buttonId}
@@ -116,8 +124,7 @@ export function TimezoneSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={open ? listboxId : undefined}
-        aria-labelledby={labelledBy ? `${labelledBy} ${buttonId}` : undefined}
-        aria-label={labelledBy ? undefined : ariaLabel}
+        aria-labelledby={nameIds ? `${nameIds} ${buttonId}` : undefined}
       >
         <div className="flex items-center gap-2 min-w-0">
           {selected ? (
@@ -173,8 +180,8 @@ export function TimezoneSelect({
             id={listboxId}
             className="overflow-y-auto flex-1"
             role="listbox"
-            aria-labelledby={labelledBy}
-            aria-label={labelledBy ? undefined : ariaLabel ?? placeholder}
+            aria-labelledby={nameIds}
+            aria-label={nameIds ? undefined : placeholder}
           >
             {filtered.length === 0 ? (
               <p className="text-sm text-muted-foreground p-4 text-center">{t("common.no_results")}</p>
