@@ -134,7 +134,7 @@ export function TimezoneSelect({
                 {countryName(selected)}
               </span>
               {showOffset && (
-                <span className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded text-muted-foreground flex-shrink-0">
+                <span className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded text-[#475569] dark:text-[#94a3b8] flex-shrink-0">
                   {offset}
                 </span>
               )}
