@@ -19,11 +19,16 @@ export function intlLocale(lang: string): string {
   return INTL_LOCALES[lang as SupportedLang] ?? "en-US";
 }
 
+/** Intl.DateTimeFormat#format throws a RangeError on an invalid date (toLocale*String does not). */
+const isInvalid = (date: Date | number) => Number.isNaN(typeof date === "number" ? date : date.getTime());
+const INVALID = "\u2014";
+
 export function formatDate(
   date: Date | number,
   lang: string,
   options: Intl.DateTimeFormatOptions,
 ): string {
+  if (isInvalid(date)) return INVALID;
   return new Intl.DateTimeFormat(intlLocale(lang), options).format(date);
 }
 
@@ -71,6 +76,7 @@ export function formatTime(
   hourCycle: HourCycle,
   options: Pick<Intl.DateTimeFormatOptions, "timeZone" | "second"> = {},
 ): string {
+  if (isInvalid(date)) return INVALID;
   return new Intl.DateTimeFormat(intlLocale(lang), {
     hour: "2-digit",
     minute: "2-digit",

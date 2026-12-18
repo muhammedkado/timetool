@@ -4,7 +4,7 @@ import { useSeo } from "@/hooks/useSeo";
 import { PageLayout, FaqSection } from "@/components/Layout";
 import { AdSlot } from "@/components/AdSlot";
 import { TimezoneSelect } from "@/components/TimezoneSelect";
-import { parseInTimezone, getUserTimezone, getUtcOffset } from "@/lib/timezones";
+import { parseInTimezone, getUserTimezone, getUtcOffset, isValidTimeZone, isValidDateString, isValidTimeString } from "@/lib/timezones";
 import { formatDate, formatTime } from "@/lib/locale";
 import { useTzNames } from "@/hooks/useTzNames";
 import { useHourCycle } from "@/hooks/useHourCycle";
@@ -26,9 +26,17 @@ function parseShareParams(): { src: string; targets: string[]; date: string; tim
   try {
     const p = new URLSearchParams(window.location.search);
     const src = p.get("src");
-    const targets = p.get("targets")?.split(",").filter(Boolean);
-    if (!src || !targets?.length) return null;
-    return { src, targets, date: p.get("date") ?? getTodayString(), time: p.get("time") ?? getCurrentTimeString() };
+    // A share link can carry any string; Intl throws on a bad zone, date or time.
+    const targets = p.get("targets")?.split(",").filter((tz) => tz && isValidTimeZone(tz));
+    if (!src || !isValidTimeZone(src) || !targets?.length) return null;
+    const date = p.get("date");
+    const time = p.get("time");
+    return {
+      src,
+      targets,
+      date: date && isValidDateString(date) ? date : getTodayString(),
+      time: time && isValidTimeString(time) ? time : getCurrentTimeString(),
+    };
   } catch {
     return null;
   }

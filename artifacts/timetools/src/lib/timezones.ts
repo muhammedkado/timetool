@@ -106,9 +106,33 @@ export function getUtcOffset(timezone: string, date: Date = new Date()): string 
   }
 }
 
+/** True if Intl accepts the IANA zone id (share links can carry any string). */
+export function isValidTimeZone(tz: string): boolean {
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** "YYYY-MM-DD" naming a real calendar day. */
+export function isValidDateString(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
+}
+
+/** "HH:MM", 24-hour. */
+export function isValidTimeString(s: string): boolean {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+}
+
 export function parseInTimezone(dateStr: string, timeStr: string, tz: string): Date {
   const isoString = `${dateStr}T${timeStr}:00`;
   const utcGuess = new Date(isoString + "Z");
+  // A cleared date input gives "", which makes Intl.format() throw below.
+  if (Number.isNaN(utcGuess.getTime())) return utcGuess;
 
   const localInTz = new Intl.DateTimeFormat("sv-SE", {
     timeZone: tz,
