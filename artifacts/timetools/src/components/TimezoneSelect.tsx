@@ -101,7 +101,7 @@ export function TimezoneSelect({
         <span className="text-muted-foreground ms-1.5 text-xs">{countryName(tz)}</span>
       </div>
       <div className="flex items-center gap-1.5 flex-shrink-0">
-        <span className="text-xs font-mono text-muted-foreground">
+        <span className="text-xs font-mono text-[#475569] dark:text-[#94a3b8]">
           {getUtcOffset(tz.value)}
         </span>
         {value === tz.value && <Check size={12} className="text-primary" />}
