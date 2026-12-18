@@ -85,8 +85,6 @@ export default function TimeZoneConverter() {
 
   return (
     <PageLayout title={t("tz.page_title")} description={t("tz.page_description")}>
-      <AdSlot slot="top" className="mb-6" />
-
       <div className="space-y-6">
         <div className="bg-card border border-card-border rounded-xl p-5">
           <h2 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
@@ -116,8 +114,6 @@ export default function TimeZoneConverter() {
             <p className="text-xs font-mono text-muted-foreground/70 mt-0.5">{sourceResult.offset}</p>
           </div>
         </div>
-
-        <AdSlot slot="mid" className="my-2" />
 
         <div className="space-y-3">
           {targets.map((tz, i) => {
@@ -162,8 +158,10 @@ export default function TimeZoneConverter() {
         </div>
       </div>
 
-      <AdSlot slot="bottom" className="mt-6" />
+      {/* Ads sit after the tool so the converter is the first thing on screen. */}
+      <AdSlot slot="top" className="mt-6" />
       <FaqSection items={faqItems} />
+      <AdSlot slot="bottom" className="mt-6" />
     </PageLayout>
   );
 }

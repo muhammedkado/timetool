@@ -114,11 +114,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ad Banner between hero and tools */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <AdSlot slot="top" />
-      </div>
-
       {/* All Tools */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="text-center mb-10">
@@ -147,6 +142,11 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Ad Banner after the tools, so the clocks and tools come first */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
+        <AdSlot slot="top" />
+      </div>
 
       {/* Stats */}
       <section className="bg-muted/30 border-t border-border">

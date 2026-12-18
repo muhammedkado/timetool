@@ -247,13 +247,17 @@
     font-family: "Noto Sans SC", "Inter", ui-sans-serif, sans-serif !important;
   }
 
-  /* Ad container */
+  /* Ad container: no placeholder box. The slot only takes space once
+     AdSense renders into it, and is removed entirely when unfilled. */
   .ad-container {
     overflow: hidden;
-    min-height: 90px;
+    min-height: 0;
+    border: 0;
     border-radius: 0.5rem;
-    background: hsl(var(--muted) / 0.2);
-    border: 1px dashed hsl(var(--muted-foreground) / 0.2);
+  }
+  .ad-container:has(ins[data-ad-status="unfilled"]),
+  .ad-sidebar:has(ins[data-ad-status="unfilled"]) {
+    display: none;
   }
   .adsbygoogle {
     display: block;
