@@ -48,7 +48,7 @@ function WorldClock() {
             <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">{cityName(timezone)}</p>
             <p className="text-2xl font-mono font-bold text-primary tabular-nums leading-none">{timeStr}</p>
             <p className="text-xs text-muted-foreground mt-1.5">{dateStr}</p>
-            <p className="text-xs font-mono text-muted-foreground/70 mt-0.5">{offset}</p>
+            <p className="text-xs font-mono text-[#64748b] dark:text-[#94a3b8] mt-0.5">{offset}</p>
           </div>
         );
       })}

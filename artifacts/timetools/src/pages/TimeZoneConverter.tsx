@@ -125,7 +125,7 @@ export default function TimeZoneConverter() {
             <p className="text-xs text-muted-foreground mb-0.5">{cityName(source)}{countryName(source) && ` (${countryName(source)})`}</p>
             <p className="text-2xl font-mono font-bold text-primary tabular-nums">{sourceResult.timeStr}</p>
             <p className="text-sm text-muted-foreground mt-0.5">{sourceResult.dateStr}</p>
-            <p className="text-xs font-mono text-muted-foreground/70 mt-0.5">{sourceResult.offset}</p>
+            <p className="text-xs font-mono text-[#64748b] dark:text-[#94a3b8] mt-0.5">{sourceResult.offset}</p>
           </div>
         </div>
 
@@ -150,7 +150,7 @@ export default function TimeZoneConverter() {
                 <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <span className="text-2xl font-mono font-bold text-foreground tabular-nums">{result.timeStr}</span>
                   <span className="text-sm text-muted-foreground">{result.dateStr}</span>
-                  <span className="text-xs font-mono text-muted-foreground/70 ms-auto">{result.offset}</span>
+                  <span className="text-xs font-mono text-[#64748b] dark:text-[#94a3b8] ms-auto">{result.offset}</span>
                 </div>
               </div>
             );
