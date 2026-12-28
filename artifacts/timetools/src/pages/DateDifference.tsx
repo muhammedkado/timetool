@@ -2,7 +2,6 @@ import { useState, useMemo, useCallback } from "react";
 import { Calendar, Share2, Check } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { PageLayout, FaqSection } from "@/components/Layout";
-import { AdSlot } from "@/components/AdSlot";
 import { countWorkingDays, HolidayCountry } from "@/lib/holidays";
 import { differenceInCalendarDays, differenceInMonths, differenceInYears } from "date-fns";
 import { useTranslation } from "react-i18next";
@@ -112,8 +111,6 @@ export default function DateDifference() {
 
   return (
     <PageLayout title={t("dateDiff.page_title")} description={t("dateDiff.page_description")}>
-      <AdSlot slot="top" className="mb-6" />
-
       <div className="space-y-6">
         <div className="bg-card border border-card-border rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
@@ -148,8 +145,6 @@ export default function DateDifference() {
 
         {result && (
           <>
-            <AdSlot slot="mid" className="my-2" />
-
             {result.isSwapped && (
               <p className="text-xs text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 px-3 py-2 rounded-lg">
                 {t("dateDiff.swapped_warning")}
@@ -193,7 +188,6 @@ export default function DateDifference() {
         )}
       </div>
 
-      <AdSlot slot="bottom" className="mt-6" />
       <FaqSection items={faqItems} />
     </PageLayout>
   );

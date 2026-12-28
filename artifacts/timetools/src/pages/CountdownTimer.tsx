@@ -2,7 +2,6 @@ import { useState, useEffect, useCallback } from "react";
 import { Timer, Share2, Check } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { PageLayout, FaqSection } from "@/components/Layout";
-import { AdSlot } from "@/components/AdSlot";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
 import { intlLocale, formatTime } from "@/lib/locale";
@@ -110,8 +109,6 @@ export default function CountdownTimer() {
 
   return (
     <PageLayout title={t("countdown.page_title")} description={t("countdown.page_description")}>
-      <AdSlot slot="top" className="mb-6" />
-
       <div className="space-y-6">
         <div className="bg-card border border-card-border rounded-xl p-5">
           <h2 className="text-sm font-semibold text-foreground mb-4 flex items-center gap-2">
@@ -146,8 +143,6 @@ export default function CountdownTimer() {
             ))}
           </div>
         </div>
-
-        <AdSlot slot="mid" className="my-2" />
 
         {isPast ? (
           <div className="bg-primary/10 border border-primary/30 rounded-2xl p-8 text-center">
@@ -203,7 +198,6 @@ export default function CountdownTimer() {
         </div>
       </div>
 
-      <AdSlot slot="bottom" className="mt-6" />
       <FaqSection items={faqItems} />
     </PageLayout>
   );

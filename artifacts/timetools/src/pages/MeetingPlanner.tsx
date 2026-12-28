@@ -2,7 +2,6 @@ import { useState, useCallback } from "react";
 import { Plus, Trash2, Users, Share2, Check } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { PageLayout, FaqSection } from "@/components/Layout";
-import { AdSlot } from "@/components/AdSlot";
 import { TimezoneSelect } from "@/components/TimezoneSelect";
 import { getUserTimezone, getUtcOffset } from "@/lib/timezones";
 import { useTranslation } from "react-i18next";
@@ -96,8 +95,6 @@ export default function MeetingPlanner() {
 
   return (
     <PageLayout title={t("meet.page_title")} description={t("meet.page_description")}>
-      <AdSlot slot="top" className="mb-6" />
-
       <div className="space-y-6">
         <div className="bg-card border border-card-border rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
@@ -137,8 +134,6 @@ export default function MeetingPlanner() {
             </button>
           )}
         </div>
-
-        <AdSlot slot="mid" className="my-2" />
 
         {bestSlots.length > 0 ? (
           <div className="bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 rounded-xl p-4">
@@ -226,7 +221,6 @@ export default function MeetingPlanner() {
         </div>
       </div>
 
-      <AdSlot slot="bottom" className="mt-6" />
       <FaqSection items={faqItems} />
     </PageLayout>
   );

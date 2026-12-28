@@ -2,7 +2,6 @@ import { useState, useCallback, useId } from "react";
 import { Plus, Trash2, ArrowLeftRight, Clock, Share2, Check } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { PageLayout, FaqSection } from "@/components/Layout";
-import { AdSlot } from "@/components/AdSlot";
 import { TimezoneSelect } from "@/components/TimezoneSelect";
 import { parseInTimezone, getUserTimezone, getUtcOffset, isValidTimeZone, isValidDateString, isValidTimeString } from "@/lib/timezones";
 import { formatDate, formatTime } from "@/lib/locale";
@@ -179,10 +178,7 @@ export default function TimeZoneConverter() {
         </div>
       </div>
 
-      {/* Ads sit after the tool so the converter is the first thing on screen. */}
-      <AdSlot slot="top" className="mt-6" />
       <FaqSection items={faqItems} />
-      <AdSlot slot="bottom" className="mt-6" />
     </PageLayout>
   );
 }

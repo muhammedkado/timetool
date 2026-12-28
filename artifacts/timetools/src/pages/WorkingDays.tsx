@@ -2,7 +2,6 @@ import { useState, useMemo, useCallback } from "react";
 import { Briefcase, Info, Share2, Check } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { PageLayout, FaqSection } from "@/components/Layout";
-import { AdSlot } from "@/components/AdSlot";
 import { countWorkingDays, getHolidaysForYear, isWeekend, HolidayCountry } from "@/lib/holidays";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
@@ -135,8 +134,6 @@ export default function WorkingDays() {
 
   return (
     <PageLayout title={t("workDays.page_title")} description={t("workDays.page_description")}>
-      <AdSlot slot="top" className="mb-6" />
-
       <div className="space-y-6">
         <div className="bg-card border border-card-border rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
@@ -185,8 +182,6 @@ export default function WorkingDays() {
 
         {result && (
           <>
-            <AdSlot slot="mid" className="my-2" />
-
             <div className="bg-card border border-card-border rounded-xl overflow-hidden">
               <div className="p-5 border-b border-border">
                 <div className="flex items-baseline gap-3">
@@ -263,7 +258,6 @@ export default function WorkingDays() {
         )}
       </div>
 
-      <AdSlot slot="bottom" className="mt-6" />
       <FaqSection items={faqItems} />
     </PageLayout>
   );

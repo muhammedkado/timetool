@@ -1,7 +1,6 @@
 import { Clock, Users, Calendar, Timer, Briefcase, Globe, Zap, Shield } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { Layout } from "@/components/Layout";
-import { AdSlot } from "@/components/AdSlot";
 import { useLang } from "@/contexts/LangContext";
 import { useTranslation } from "react-i18next";
 
@@ -35,7 +34,7 @@ export default function About() {
   const techs = ["React", "TypeScript", "Vite", "Tailwind CSS", "i18next", "date-fns", "IANA Timezone DB"];
 
   return (
-    <Layout showSidebar>
+    <Layout>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
         <div className="text-center mb-12">
@@ -47,8 +46,6 @@ export default function About() {
             {t("about.page_subtitle")}
           </p>
         </div>
-
-        <AdSlot slot="top" className="mb-10" />
 
         <section className="mb-12">
           <h2 className="text-xl font-bold text-foreground mb-6">{t("about.mission_title")}</h2>
@@ -116,8 +113,6 @@ export default function About() {
             </a>
           </div>
         </section>
-
-        <AdSlot slot="bottom" className="mt-4" />
       </div>
     </Layout>
   );

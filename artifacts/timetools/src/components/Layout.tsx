@@ -4,7 +4,6 @@ import { Clock, Menu, X, Sun, Moon, Globe, ChevronDown } from "lucide-react";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useLang } from "@/contexts/LangContext";
 import { SUPPORTED_LANGS, SupportedLang } from "@/i18n";
-import { AdSlot } from "@/components/AdSlot";
 import { useTranslation } from "react-i18next";
 
 function LanguageSwitcher() {
@@ -60,10 +59,9 @@ function LanguageSwitcher() {
 
 interface LayoutProps {
   children: React.ReactNode;
-  showSidebar?: boolean;
 }
 
-export function Layout({ children, showSidebar = false }: LayoutProps) {
+export function Layout({ children }: LayoutProps) {
   const { t } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
@@ -162,11 +160,6 @@ export function Layout({ children, showSidebar = false }: LayoutProps) {
 
       <div className="flex-1 flex">
         <div className="flex-1 min-w-0">{children}</div>
-        {showSidebar && (
-          <aside className="ad-sidebar hidden xl:block flex-shrink-0 px-4 py-8 border-s border-border">
-            <AdSlot slot="sidebar" />
-          </aside>
-        )}
       </div>
 
       <footer className="border-t border-border bg-background/80">
@@ -221,7 +214,7 @@ interface PageLayoutProps {
 
 export function PageLayout({ title, description, children }: PageLayoutProps) {
   return (
-    <Layout showSidebar>
+    <Layout>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
           <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{title}</h1>

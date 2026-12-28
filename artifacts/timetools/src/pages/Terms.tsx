@@ -1,11 +1,10 @@
 import { useSeo } from "@/hooks/useSeo";
 import { PageLayout } from "@/components/Layout";
-import { AdSlot } from "@/components/AdSlot";
 import { useLang } from "@/contexts/LangContext";
 import { useTranslation } from "react-i18next";
 
 export default function Terms() {
-  const { lang, langPath } = useLang();
+  const { lang } = useLang();
   const { t } = useTranslation();
   useSeo({
     title: `${t("terms.page_title")} | TimeZone.tools`,
@@ -17,7 +16,7 @@ export default function Terms() {
     ],
   });
 
-  const updated = "May 2, 2026";
+  const updated = "December 28, 2026";
 
   return (
     <PageLayout title={t("terms.page_title")} description={`${t("terms.last_updated")} ${updated}`}>
@@ -46,13 +45,7 @@ export default function Terms() {
 
         <div className="bg-card border border-card-border rounded-xl p-6 space-y-3">
           <h2 className="text-lg font-semibold">{t("terms.s5_title")}</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            {t("terms.s5_p")}{" "}
-            <a href={langPath("/privacy-policy")} className="text-primary hover:underline">
-              {t("terms.s5_privacy")}
-            </a>{" "}
-            {t("terms.s5_p2")}
-          </p>
+          <p className="text-muted-foreground leading-relaxed">{t("terms.s5_p")}</p>
         </div>
 
         <div className="bg-card border border-card-border rounded-xl p-6 space-y-3">
@@ -67,21 +60,14 @@ export default function Terms() {
 
         <div className="bg-card border border-card-border rounded-xl p-6 space-y-3">
           <h2 className="text-lg font-semibold">{t("terms.s8_title")}</h2>
-          <p className="text-muted-foreground leading-relaxed">{t("terms.s8_p")}</p>
-        </div>
-
-        <div className="bg-card border border-card-border rounded-xl p-6 space-y-3">
-          <h2 className="text-lg font-semibold">{t("terms.s9_title")}</h2>
           <p className="text-muted-foreground leading-relaxed">
-            {t("terms.s9_p")}{" "}
+            {t("terms.s8_p")}{" "}
             <a href="mailto:eng.muhammedkado@gmail.com" className="text-primary hover:underline">
               eng.muhammedkado@gmail.com
             </a>
           </p>
         </div>
       </div>
-
-      <AdSlot slot="bottom" className="mt-8" />
     </PageLayout>
   );
 }

@@ -52,7 +52,6 @@ lib/
 - **i18n**: i18next with 7 languages (en, ar, tr, fr, es, hi, zh); Arabic uses RTL layout. Translation namespaces: `common`, `nav`, `home`, `tz`, `meet`, `dateDiff`, `countdown`, `workDays`, `lang`
 - **Theme**: `ThemeContext` manages dark/light; `LangContext` manages active language
 - **UI**: Radix UI primitives + TailwindCSS 4; components live in `src/components/ui/`
-- **Ads**: `AdSlot.tsx` wraps Google AdSense — slot ID must be real before production
 
 ### API Code Generation
 

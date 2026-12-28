@@ -246,23 +246,6 @@
   :lang(zh), .lang-zh body, .lang-zh {
     font-family: "Noto Sans SC", "Inter", ui-sans-serif, sans-serif !important;
   }
-
-  /* Ad container: no placeholder box. The slot only takes space once
-     AdSense renders into it, and is removed entirely when unfilled. */
-  .ad-container {
-    overflow: hidden;
-    min-height: 0;
-    border: 0;
-    border-radius: 0.5rem;
-  }
-  .ad-container:has(ins[data-ad-status="unfilled"]),
-  .ad-sidebar:has(ins[data-ad-status="unfilled"]) {
-    display: none;
-  }
-  .adsbygoogle {
-    display: block;
-    min-width: 100%;
-  }
 }
 
 @layer utilities {

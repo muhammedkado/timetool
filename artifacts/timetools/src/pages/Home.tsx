@@ -3,7 +3,6 @@ import { Link } from "wouter";
 import { Clock, Users, Calendar, Timer, Briefcase, ArrowRight } from "lucide-react";
 import { useSeo } from "@/hooks/useSeo";
 import { Layout } from "@/components/Layout";
-import { AdSlot } from "@/components/AdSlot";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/contexts/LangContext";
 import { useTzNames } from "@/hooks/useTzNames";
@@ -147,11 +146,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Ad Banner after the tools, so the clocks and tools come first */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-6">
-        <AdSlot slot="top" />
-      </div>
-
       {/* Stats */}
       <section className="bg-muted/30 border-t border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -171,11 +165,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Ad Banner before FAQ */}
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <AdSlot slot="bottom" />
-      </div>
 
       {/* FAQ Section */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
